@@ -119,10 +119,10 @@ def fig1_strobe_flow(flows: dict):
 
     # Row 1: 4 Database source boxes
     dbs = [
-        ("MIMIC-IV v3.1 (US)\nBoston Academic ICU", f"10,250 cancer patients\n(14,330 ICU stays)", "#EBF5FB", "#1F618D"),
-        ("eICU-CRD 2.0 (US)\n158 Eligible Hospitals", f"25,065 cancer patients\n(31,387 ICU stays)", "#EBF5FB", "#1F618D"),
-        ("NWICU 0.1.0 (US)\nChicago Academic ICU", f"2,029 cancer patients\n(2,407 non-ESKD stays)", "#EBF5FB", "#1F618D"),
-        ("SICdb 1.0.8 (Europe)\nSalzburg, Austria", f"3,286 cancer patients\n(3,983 ICU stays)", "#FEF9E7", "#B7950B"),
+        ("MIMIC-IV v3.1 (US)\nBoston Academic ICU", "10,250 cancer patients\n(14,330 ICU stays)", "#EBF5FB", "#1F618D"),
+        ("eICU-CRD 2.0 (US)\n158 Eligible Hospitals", "25,065 cancer patients\n(31,387 ICU stays)", "#EBF5FB", "#1F618D"),
+        ("NWICU 0.1.0 (US)\nChicago Academic ICU", "2,029 cancer patients\n(2,434 ICU stays)", "#EBF5FB", "#1F618D"),
+        ("SICdb 1.0.8 (Europe)\nSalzburg, Austria", "3,286 cancer patients\n(3,983 ICU stays)", "#FEF9E7", "#B7950B"),
     ]
     xs = [2, 26.5, 51, 75.5]
     for x, (hdr, sub, fc, ec) in zip(xs, dbs):
@@ -132,7 +132,7 @@ def fig1_strobe_flow(flows: dict):
     # Row 2: Screened total
     box(20, 61, 60, 10,
         "Total Screened Critically Ill Adults With Malignancy Across 2 Continents\n"
-        "N = 40,630 unique patients (52,107 ICU stays; 161 hospitals)",
+        "N = 40,630 unique patients (52,134 ICU stays; 161 hospitals)",
         fc="#EAEDED", ec="#2C3E50", lw=1.4, fs=8.8, bold=True)
     arrow(50, 60.4, 50, 53.0)
 
@@ -455,7 +455,7 @@ def efig1_love_plot():
     ax.set_yticks(y)
     ax.set_yticklabels([nice.get(c, c) for c in m["covariate"]], fontsize=8.8)
     ax.set_xlabel("Absolute Standardized Mean Difference (SMD)")
-    ax.set_title("eFigure 1. Covariate Balance Across All 3,683 Transatlantic Patients", loc="left", fontweight="bold", fontsize=10.5)
+    ax.set_title("Covariate Balance Across All 3,683 Transatlantic Patients", loc="left", fontweight="bold", fontsize=10.5)
     ax.legend(frameon=False, loc="lower right", fontsize=8.4)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
@@ -557,17 +557,29 @@ def main():
     print(pd.DataFrame(pure_profs)[["subphenotype", "n", "pct", "scr_med", "lactate_med", "bili_med", "plt_med", "vaso_pct", "death28_crude"]].to_string(index=False))
     print("Pure-lab subphenotype HTE:", json.dumps(pure_sp_hte, indent=2))
 
-    # Compute E-values for key significant findings
+    # Compute exact VanderWeele & Ding (2017) E-values strictly on Risk Ratios (valid for common outcomes >15%)
     p24 = res["pooled_ipd_24h"]
     p48 = res["pooled_ipd_48h"]
     s48 = {r["subgroup"]: r for r in res["hte_subgroups"] if r["grace"] == "48h"}
+    shk = s48["Vasopressor-dependent shock"]
+    sp1 = pure_sp_hte["24h"]["SP1_Renal_Metabolic"]
     evalues = {
-        "MAKE30_24h": calc_evalue(p24["make30_early"] / p24["make30_cons"],
-                                  (p24["make30_cons"] + p24["make30_rd_ci_lo"]) / p24["make30_cons"]),
-        "MAKE30_48h": calc_evalue(p48["make30_early"] / p48["make30_cons"],
-                                  (p48["make30_cons"] + p48["make30_rd_ci_lo"]) / p48["make30_cons"]),
-        "Shock_48h_HR": calc_evalue(s48["Vasopressor-dependent shock"]["hr28"],
-                                    s48["Vasopressor-dependent shock"]["hr28_ci_lo"]),
+        "MAKE30_24h": calc_evalue(
+            p24["make30_early"] / p24["make30_cons"],
+            (p24["make30_cons"] + p24["make30_rd_ci_lo"]) / p24["make30_cons"],
+        ),
+        "MAKE30_48h": calc_evalue(
+            p48["make30_early"] / p48["make30_cons"],
+            (p48["make30_cons"] + p48["make30_rd_ci_lo"]) / p48["make30_cons"],
+        ),
+        "Shock_48h_RR": calc_evalue(
+            shk["risk28_early"] / shk["risk28_cons"],
+            (shk["risk28_cons"] + shk["rd28_ci_lo"]) / shk["risk28_cons"],
+        ),
+        "SP1_24h_RR": calc_evalue(
+            sp1["risk28_early"] / sp1["risk28_cons"],
+            (sp1["risk28_cons"] + sp1["rd28_ci_lo"]) / sp1["risk28_cons"],
+        ),
     }
     print("\n[2/3] E-values:", json.dumps(evalues, indent=2))
 

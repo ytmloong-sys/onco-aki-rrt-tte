@@ -125,7 +125,7 @@ def redraw_all():
     ax.set_ylim(len(f4_items) - 0.4, -0.65)
     ax.set_xlim(-22, 24)
     ax.set_xlabel("Mortality Risk Difference, % (Early RRT vs Watchful-Waiting)", labelpad=6)
-    fig.text(0.04, 0.94, "Figure 4. Comprehensive Sensitivity Analyses: Goals of Care, Active Cancer, Modality, Estimands & Leave-One-Out",
+    fig.text(0.04, 0.94, "Sensitivity Analyses: Goals of Care, Active Cancer, Modality, Estimands, and Leave-One-Out",
              fontsize=10.6, fontweight="bold", ha="left")
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)

@@ -85,8 +85,9 @@ def main():
 
     con.execute("CREATE TABLE eligible_base AS SELECT * FROM all_cancer_nw WHERE has_eskd = 0 AND has_ktx = 0")
     n_cancer_pts = con.execute("SELECT COUNT(DISTINCT subject_id) FROM all_cancer_nw").fetchone()[0]
+    n_cancer_stays = con.execute("SELECT COUNT(DISTINCT stay_id) FROM all_cancer_nw").fetchone()[0]
     n_at_risk = con.execute("SELECT COUNT(DISTINCT subject_id) FROM eligible_base").fetchone()[0]
-    print(f"  NWICU adult cancer patients: {n_cancer_pts:,} -> excl. ESKD/Tx: {n_at_risk:,}")
+    print(f"  NWICU adult cancer patients: {n_cancer_pts:,} ({n_cancer_stays:,} ICU stays) -> excl. ESKD/Tx: {n_at_risk:,}")
 
     print("\n[NWICU 2/4] Streaming labs, procedures (CRRT/IHD/IMV), charts (weight/BP), prescriptions (vaso)...")
     con.execute(f"""
@@ -395,6 +396,7 @@ def main():
     flow = {
         "database": "NWICU 0.1.0",
         "n_adult_cancer_patients": int(n_cancer_pts),
+        "n_adult_cancer_stays": int(n_cancer_stays),
         "n_at_risk_patients": int(n_at_risk),
         "n_kdigo_stage3_unique_patients": int(n_stage3),
         "n_excluded_prior_rrt_or_death": int(n_stage3 - n_no_prior),

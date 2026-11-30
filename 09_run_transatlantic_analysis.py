@@ -483,14 +483,29 @@ def run_crrt_vs_ihd_modality(df_all: pd.DataFrame, n_boot: int = 400, seed: int 
         w = np.where(a == 1, 1.0 - ps, ps)
         w1, w0 = w[a == 1], w[a == 0]
         y28 = d["death_28d"].to_numpy(dtype=float)
-        yh = d["hospital_expire_flag"].fillna(0).to_numpy(dtype=float)
         ym = d["make30"].fillna(0).to_numpy(dtype=float)
         r28_1, r28_0 = float(np.sum(w1 * y28[a == 1]) / w1.sum()), float(np.sum(w0 * y28[a == 0]) / w0.sum())
-        rh_1, rh_0 = float(np.sum(w1 * yh[a == 1]) / w1.sum()), float(np.sum(w0 * yh[a == 0]) / w0.sum())
         rm_1, rm_0 = float(np.sum(w1 * ym[a == 1]) / w1.sum()), float(np.sum(w0 * ym[a == 0]) / w0.sum())
         smd_df = compute_smd(X, covs, a == 1, a == 0, np.where(a == 1, w, 0.0), np.where(a == 0, w, 0.0))
+
+        # Hospital mortality strictly excludes NWICU (where administrative hospital_expire_flag is sparsely coded)
+        dh = d[d["database"].isin(["MIMIC-IV", "eICU-CRD"])].reset_index(drop=True)
+        covs_h = [c for c in covs if c != "db_NWICU"]
+        Xh = dh[covs_h].to_numpy(dtype=float)
+        ah = dh["is_crrt"].to_numpy(dtype=int)
+        if len(np.unique(ah)) == 2:
+            psh = fit_ps(Xh, ah, C=1.0)
+            wh = np.where(ah == 1, 1.0 - psh, psh)
+            wh1, wh0 = wh[ah == 1], wh[ah == 0]
+            yh = dh["hospital_expire_flag"].fillna(0).to_numpy(dtype=float)
+            rh_1 = float(np.sum(wh1 * yh[ah == 1]) / wh1.sum())
+            rh_0 = float(np.sum(wh0 * yh[ah == 0]) / wh0.sum())
+        else:
+            rh_1, rh_0 = np.nan, np.nan
+
         return {
             "n_total": int(len(d)), "n_crrt": int(a.sum()), "n_ihd": int((1 - a).sum()),
+            "n_hosp_valid": int(len(dh)), "n_hosp_crrt": int(ah.sum()), "n_hosp_ihd": int((1 - ah).sum()),
             "death28_crrt": r28_1, "death28_ihd": r28_0, "rd28": r28_1 - r28_0,
             "hosp_crrt": rh_1, "hosp_ihd": rh_0, "hosp_rd": rh_1 - rh_0,
             "make30_crrt": rm_1, "make30_ihd": rm_0, "make30_rd": rm_1 - rm_0,
@@ -510,7 +525,8 @@ def run_crrt_vs_ihd_modality(df_all: pd.DataFrame, n_boot: int = 400, seed: int 
         for k in boots:
             boots[k].append(rb[k])
     for k, arr in boots.items():
-        a = np.asarray(arr)
+        a = np.asarray(arr, dtype=float)
+        a = a[np.isfinite(a)]
         pt[f"{k}_ci_lo"], pt[f"{k}_ci_hi"] = float(np.quantile(a, 0.025)), float(np.quantile(a, 0.975))
         se = float(np.std(a, ddof=1))
         pt[f"{k}_p"] = float(2.0 * (1.0 - stats.norm.cdf(abs(pt[k] / max(se, 1e-9)))))
