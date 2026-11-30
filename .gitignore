@@ -1,0 +1,33 @@
+# Strictly exclude all derived patient data, intermediate tables, and raw database files
+outputs/
+data/
+*.parquet
+*.duckdb
+*.duckdb.wal
+*.csv
+*.csv.gz
+*.tsv
+*.tsv.gz
+*.json
+*.pkl
+*.joblib
+
+# Exclude generated figures and manuscripts
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.pdf
+*.docx
+
+# Python & environment artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+.DS_Store
+Thumbs.db

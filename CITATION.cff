@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this target trial emulation pipeline, please cite the accompanying manuscript and software repository."
+title: "Early Versus Watchful-Waiting Renal Replacement Therapy in Critically Ill Patients With Malignancy and Severe Acute Kidney Injury: Transatlantic Target Trial Emulation Code"
+type: software
+authors:
+  - alias: "ytmloong-sys"
+repository-code: "https://github.com/ytmloong-sys/onco-aki-rrt-tte"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-01"
+keywords:
+  - acute kidney injury
+  - renal replacement therapy
+  - oncologic critical care
+  - target trial emulation
+  - clone-censor-weight
+  - overlap weighting
+  - MIMIC-IV
+  - eICU-CRD
+  - NWICU
+  - SICdb
