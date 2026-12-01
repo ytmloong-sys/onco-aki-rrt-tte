@@ -120,9 +120,9 @@ def fig1_strobe_flow(flows: dict):
     # Row 1: 4 Database source boxes
     dbs = [
         ("MIMIC-IV v3.1 (US)\nBoston Academic ICU", "10,250 cancer patients\n(14,330 ICU stays)", "#EBF5FB", "#1F618D"),
-        ("eICU-CRD 2.0 (US)\n158 Eligible Hospitals", "25,065 cancer patients\n(31,387 ICU stays)", "#EBF5FB", "#1F618D"),
-        ("NWICU 0.1.0 (US)\nChicago Academic ICU", "2,029 cancer patients\n(2,434 ICU stays)", "#EBF5FB", "#1F618D"),
-        ("SICdb 1.0.8 (Europe)\nSalzburg, Austria", "3,286 cancer patients\n(3,983 ICU stays)", "#FEF9E7", "#B7950B"),
+        ("eICU-CRD v2.0 (US)\n158 Eligible Hospitals", "25,065 cancer patients\n(31,387 ICU stays)", "#EBF5FB", "#1F618D"),
+        ("NWICU v0.1.0 (US)\nChicago Academic ICU", "2,029 cancer patients\n(2,434 ICU stays)", "#EBF5FB", "#1F618D"),
+        ("SICdb v1.0.8 (Europe)\nSalzburg, Austria", "3,286 cancer patients\n(3,983 ICU stays)", "#FEF9E7", "#B7950B"),
     ]
     xs = [2, 26.5, 51, 75.5]
     for x, (hdr, sub, fc, ec) in zip(xs, dbs):
@@ -335,10 +335,8 @@ def fig3_hte_and_kidney(res: dict, pure_sp_hte: dict):
 
     x = np.arange(len(cats))
     w = 0.34
-    b1 = ax2.bar(x - w / 2, early_or_crrt, w, color=["#C0392B", "#C0392B", "#2E86C1", "#2E86C1"], alpha=0.88,
-                 label="Early RRT / Initial CRRT")
-    b2 = ax2.bar(x + w / 2, ww_or_ihd, w, color=["#5DADE2", "#5DADE2", "#AAB7B8", "#AAB7B8"], alpha=0.88,
-                 label="Watchful-Waiting / Initial IHD")
+    b1 = ax2.bar(x - w / 2, early_or_crrt, w, color=["#C0392B", "#C0392B", "#2E86C1", "#2E86C1"], alpha=0.88)
+    b2 = ax2.bar(x + w / 2, ww_or_ihd, w, color=["#5DADE2", "#5DADE2", "#AAB7B8", "#AAB7B8"], alpha=0.88)
 
     for i in range(len(cats)):
         ax2.text(x[i] - w / 2, early_or_crrt[i] + 1.5, f"{early_or_crrt[i]:.1f}%", ha="center", va="bottom", fontsize=7.8, fontweight="bold")
@@ -349,13 +347,21 @@ def fig3_hte_and_kidney(res: dict, pure_sp_hte: dict):
 
     ax2.axvline(1.5, color="#7F8C8D", ls="--", lw=0.9)
     ax2.text(0.5, 98, "Timing Strategy (N=3,683)", ha="center", fontsize=8.3, fontweight="bold", color="#2C3E50")
-    ax2.text(2.5, 98, "Initial Modality (N=343)", ha="center", fontsize=8.3, fontweight="bold", color="#2C3E50")
+    ax2.text(2.5, 98, "Initial Modality (n=343)", ha="center", fontsize=8.3, fontweight="bold", color="#2C3E50")
     ax2.set_ylim(0, 105)
     ax2.set_xticks(x)
     ax2.set_xticklabels(cats, fontsize=8.3)
     ax2.set_ylabel("Overlap-Weighted Incidence (%)")
     ax2.set_title("B. Kidney Outcomes (MAKE30) & RRT Modality", loc="left", fontweight="bold", fontsize=10.5)
-    ax2.legend(frameon=False, loc="lower right", fontsize=8.0)
+    legend_handles = [
+        mpatches.Patch(color="#C0392B", alpha=0.88, label="Early RRT"),
+        mpatches.Patch(color="#2E86C1", alpha=0.88, label="Initial CRRT"),
+        mpatches.Patch(color="#5DADE2", alpha=0.88, label="Watchful-Waiting"),
+        mpatches.Patch(color="#AAB7B8", alpha=0.88, label="Initial IHD"),
+    ]
+    ax2.legend(handles=legend_handles, ncol=2, frameon=True, facecolor="white", edgecolor="#D5D8DC",
+               framealpha=0.95, loc="lower center", bbox_to_anchor=(0.5, 0.02), fontsize=7.7,
+               columnspacing=1.0, handlelength=1.2)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
     ax2.grid(axis="y", ls=":", color="#D5D8DC")

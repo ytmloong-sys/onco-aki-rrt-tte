@@ -37,7 +37,8 @@ This repository contains the complete, openly auditable DuckDB data extraction, 
 | `09_run_transatlantic_analysis.py` | Master transatlantic causal analysis (pooled IPD, 2-stage RE meta-analysis, HTE, CRRT vs. IHD, 14 sensitivities) |
 | `10_build_icm_figures_and_tables.py` | Pure continuous-lab GMM subphenotyping, VanderWeele E-values, and 300-DPI manuscript figures |
 | `11_polish_figures.py` | Final publication typography polish for Figures 2, 4, and conference sub-analysis figure |
-| `12_export_tiff_figures.py` | Converts verified 300-DPI PNG figures into RGB LZW-compressed `.tif` files for journal submission |
+| `13_build_graphical_abstract.py` | Publication-grade 300-DPI 3-panel Graphical Abstract generator (PNG, JPG, and RGB LZW TIFF) |
+| `12_export_tiff_figures.py` | Converts all 6 verified 300-DPI figures (`Figure_1`–`4`, `Supplementary_Figure_1`, `Graphical_Abstract`) into RGB LZW `.tif` files |
 | `run_all.py` | End-to-end pipeline runner |
 
 ---

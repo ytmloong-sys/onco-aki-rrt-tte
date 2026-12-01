@@ -11,7 +11,8 @@ FIGURE_MAP = [
     ("Figure2_Primary_Survival_and_Meta.png", "Figure_2.tif"),
     ("Figure3_HTE_Subgroups_and_MAKE30.png", "Figure_3.tif"),
     ("Figure4_Sensitivity_and_GOC_Forest.png", "Figure_4.tif"),
-    ("eFigure1_Love_Plot_Transatlantic.png", "eFigure_1.tif"),
+    ("eFigure1_Love_Plot_Transatlantic.png", "Supplementary_Figure_1.tif"),
+    ("Graphical_Abstract_ICM.png", "Graphical_Abstract.tif"),
 ]
 
 

@@ -49,9 +49,9 @@ def redraw_all():
     m24 = res["two_stage_meta"]["24h"]["rd28_meta"]
     items = [
         ("MIMIC-IV v3.1 (US, Boston)", per24["MIMIC-IV"]["n_eligible"], per24["MIMIC-IV"]["rd28"], per24["MIMIC-IV"]["rd28_ci_lo"], per24["MIMIC-IV"]["rd28_ci_hi"], "#2C3E50", False),
-        ("eICU-CRD 2.0 (US, 158 hosp)", per24["eICU-CRD"]["n_eligible"], per24["eICU-CRD"]["rd28"], per24["eICU-CRD"]["rd28_ci_lo"], per24["eICU-CRD"]["rd28_ci_hi"], "#2C3E50", False),
-        ("NWICU 0.1.0 (US, Chicago)", per24["NWICU"]["n_eligible"], per24["NWICU"]["rd28"], per24["NWICU"]["rd28_ci_lo"], per24["NWICU"]["rd28_ci_hi"], "#2C3E50", False),
-        ("SICdb 1.0.8 (Austria, Europe)", per24["SICdb"]["n_eligible"], per24["SICdb"]["rd28"], per24["SICdb"]["rd28_ci_lo"], per24["SICdb"]["rd28_ci_hi"], "#B7950B", False),
+        ("eICU-CRD v2.0 (US, 158 hosp)", per24["eICU-CRD"]["n_eligible"], per24["eICU-CRD"]["rd28"], per24["eICU-CRD"]["rd28_ci_lo"], per24["eICU-CRD"]["rd28_ci_hi"], "#2C3E50", False),
+        ("NWICU v0.1.0 (US, Chicago)", per24["NWICU"]["n_eligible"], per24["NWICU"]["rd28"], per24["NWICU"]["rd28_ci_lo"], per24["NWICU"]["rd28_ci_hi"], "#2C3E50", False),
+        ("SICdb v1.0.8 (Austria, Europe)", per24["SICdb"]["n_eligible"], per24["SICdb"]["rd28"], per24["SICdb"]["rd28_ci_lo"], per24["SICdb"]["rd28_ci_hi"], "#B7950B", False),
         ("Two-Stage RE Meta (24h)", 3683, m24["pooled_re"], m24["ci_lo_re"], m24["ci_hi_re"], "#8E44AD", True),
         ("Pooled IPD CCW-OW (24h)", 3683, p24["rd28"], p24["rd28_ci_lo"], p24["rd28_ci_hi"], "#C0392B", True),
         ("Pooled IPD CCW-OW (48h)", 3683, p48["rd28"], p48["rd28_ci_lo"], p48["rd28_ci_hi"], "#1F618D", True),

@@ -21,6 +21,7 @@ TRANSATLANTIC_PIPELINE = [
     "09_run_transatlantic_analysis.py",
     "10_build_icm_figures_and_tables.py",
     "11_polish_figures.py",
+    "13_build_graphical_abstract.py",
     "12_export_tiff_figures.py",
 ]
 

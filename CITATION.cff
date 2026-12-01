@@ -6,7 +6,7 @@ authors:
   - alias: "ytmloong-sys"
 repository-code: "https://github.com/ytmloong-sys/onco-aki-rrt-tte"
 license: MIT
-version: "1.0.1"
+version: "1.0.2"
 date-released: "2026-12-01"
 keywords:
   - acute kidney injury
