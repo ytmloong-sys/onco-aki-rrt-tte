@@ -73,7 +73,7 @@ export SICDB_DIR="/path/to/sicdb-1.0.8"
 ```bash
 python run_all.py
 ```
-All derived tables, summary JSONs, and 300-DPI TIFF figures will be written locally into `outputs/` (which is strictly excluded from version control via `.gitignore`).
+All derived tables, summary JSONs, and ICM-compliant vector EPS and 600-DPI RGB LZW TIFF figures will be written locally into `outputs/` (which is strictly excluded from version control via `.gitignore`).
 
 ---
 
