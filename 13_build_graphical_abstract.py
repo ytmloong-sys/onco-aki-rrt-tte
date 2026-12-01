@@ -88,24 +88,25 @@ def main():
 
     # --------------------- PANEL 1 CONTENT ---------------------
     # Box 1A: Screened
-    rounded_box(bg, 2.7, 65.8, 26.4, 11.2, fc="white", ec="#8FAAC2", lw=1.0, rad=0.8, zorder=3)
-    bg.text(15.9, 74.2, "40,630 Oncology ICU Adults Screened", ha="center", va="center", fontsize=9.6, fontweight="bold", color=NAVY, zorder=4)
-    bg.text(15.9, 71.1, "(52,134 ICU stays across 161 hospitals)", ha="center", va="center", fontsize=8.3, color="#4A5568", zorder=4)
-    bg.text(15.9, 67.8, "MIMIC-IV: 1,520  |  eICU: 1,697  |  NWICU: 183  |  SICdb: 283", ha="center", va="center", fontsize=7.3, color=SLATE, zorder=4)
+    rounded_box(bg, 2.7, 66.2, 26.4, 10.8, fc="white", ec="#8FAAC2", lw=1.0, rad=0.8, zorder=3)
+    bg.text(15.9, 74.3, "40,630 Oncology ICU Adults Screened", ha="center", va="center", fontsize=9.6, fontweight="bold", color=NAVY, zorder=4)
+    bg.text(15.9, 71.3, "(52,134 ICU stays across 161 hospitals)", ha="center", va="center", fontsize=8.2, color="#4A5568", zorder=4)
+    bg.text(15.9, 68.2, "MIMIC-IV: 10,250 | eICU: 25,065 | NWICU: 2,029 | SICdb: 3,286", ha="center", va="center", fontsize=6.9, color=SLATE, zorder=4)
 
-    bg.annotate("", xy=(15.9, 61.5), xytext=(15.9, 65.5),
+    bg.annotate("", xy=(15.9, 62.1), xytext=(15.9, 65.9),
                 arrowprops=dict(arrowstyle="-|>", color=NAVY, lw=1.5), zorder=4)
 
     # Box 1B: Eligible at T0
-    rounded_box(bg, 2.7, 50.6, 26.4, 10.6, fc="#EBF5FB", ec=BLUE, lw=1.2, rad=0.8, zorder=3)
-    bg.text(15.9, 58.6, "N = 3,683 Target Trial Eligible (T₀)", ha="center", va="center", fontsize=10.0, fontweight="bold", color=BLUE, zorder=4)
-    bg.text(15.9, 55.2, "KDIGO Stage 3 AKI (2021 CKD-EPI + strict UO)", ha="center", va="center", fontsize=8.0, color="#1C2833", zorder=4)
-    bg.text(15.9, 52.4, "Excl. ESKD, prior RRT, K⁺>6.0, pH<7.15, HCO₃⁻<12", ha="center", va="center", fontsize=7.6, color="#566573", zorder=4)
+    rounded_box(bg, 2.7, 50.0, 26.4, 11.8, fc="#EBF5FB", ec=BLUE, lw=1.2, rad=0.8, zorder=3)
+    bg.text(15.9, 59.5, "N = 3,683 Target Trial Eligible (T₀)", ha="center", va="center", fontsize=9.8, fontweight="bold", color=BLUE, zorder=4)
+    bg.text(15.9, 56.8, "MIMIC-IV: 1,520  |  eICU: 1,697  |  NWICU: 183  |  SICdb: 283", ha="center", va="center", fontsize=7.1, fontweight="bold", color=SLATE, zorder=4)
+    bg.text(15.9, 54.2, "KDIGO Stage 3 AKI (2021 CKD-EPI + strict UO)", ha="center", va="center", fontsize=7.7, color="#1C2833", zorder=4)
+    bg.text(15.9, 51.6, "Excl. ESKD, prior RRT, K⁺>6.0, pH<7.15, HCO₃⁻<12", ha="center", va="center", fontsize=7.4, color="#566573", zorder=4)
 
     # Split arrows to cloned arms
-    bg.annotate("", xy=(9.0, 45.6), xytext=(13.0, 50.3),
+    bg.annotate("", xy=(9.0, 45.6), xytext=(13.0, 49.7),
                 arrowprops=dict(arrowstyle="-|>", color=RED, lw=1.4), zorder=4)
-    bg.annotate("", xy=(22.8, 45.6), xytext=(18.8, 50.3),
+    bg.annotate("", xy=(22.8, 45.6), xytext=(18.8, 49.7),
                 arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=1.4), zorder=4)
 
     # Cloned Arm A & Arm B chips
@@ -149,11 +150,11 @@ def main():
         p48["make30_cons"] * 100,
     ]
     diffs_p2 = [
-        "+4.5%\n(P=0.23)",
-        "+3.3%\n(P=0.23)",
-        "+5.7%\n(P=0.25)",
-        "+11.8%\n(P<0.001)",
-        "+13.4%\n(P<0.001)",
+        f"{p24['rd28']*100:+.1f}%\n(P={p24['rd28_p']:.2f})",
+        f"{p48['rd28']*100:+.1f}%\n(P={p48['rd28_p']:.2f})",
+        f"{p90['rd90']*100:+.1f}%\n(P={p90['rd90_p']:.2f})",
+        f"{p24['make30_rd']*100:+.1f}%\n(P<0.001)",
+        f"{p48['make30_rd']*100:+.1f}%\n(P<0.001)",
     ]
     x2 = np.arange(len(labels_p2))
     bw = 0.35

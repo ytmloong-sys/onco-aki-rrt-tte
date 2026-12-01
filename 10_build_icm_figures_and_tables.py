@@ -154,15 +154,15 @@ def fig1_strobe_flow(flows: dict):
 
     # Exclusion 2 (right)
     box(69, 25.5, 29.5, 13.5,
-        "Excluded at Time Zero (T0):\n"
-        "• RRT or death prior to T0 (n = 179)\n"
-        "• Immediate urgent RRT indication\n  at T0 (K+>6.0, pH<7.15, or\n  HCO3-<12.0 mmol/L; n = 745)",
+        "Excluded at Time Zero (T₀):\n"
+        "• RRT or death prior to T₀ (n = 179)\n"
+        "• Immediate urgent RRT indication\n  at T₀ (K⁺ > 6.0, pH < 7.15, or\n  HCO₃⁻ < 12.0 mmol/L; n = 745)",
         fc="#FDEDEC", ec="#C0392B", lw=1.1, fs=7.7)
     arrow(38.5, 37.0, 68.4, 32.2)
 
     # Row 4: Final Target Trial Eligible Cohort
     box(11, 20.5, 55, 11.5,
-        "FINAL TARGET TRIAL ELIGIBLE COHORT (Cloned at Time Zero T0)\n"
+        "FINAL TARGET TRIAL ELIGIBLE COHORT (Cloned at Time Zero T₀)\n"
         "N = 3,683 patients (719 Hematologic | 931 Metastatic Solid | 2,033 Non-Metastatic Solid)\n"
         "MIMIC-IV: 1,520 | eICU-CRD: 1,697 | NWICU: 183 | SICdb: 283",
         fc="#D4EFDF", ec="#1E8449", lw=1.6, fs=8.3, bold=True)
@@ -172,13 +172,13 @@ def fig1_strobe_flow(flows: dict):
     # Row 5: Cloned Arms
     box(2, 2, 42, 10,
         "Cloned Arm A: Early RRT Strategy\n"
-        "Initiate RRT within 24h (Primary; 146 adherent, ESS=140.0)\n"
-        "or within 48h (Co-Primary; 210 adherent, ESS=202.2)",
+        "Initiate RRT within 24 h (Primary; 146 adherent, ESS = 140.0)\n"
+        "or within 48 h (Co-Primary; 210 adherent, ESS = 202.2)",
         fc="#FADBD8", ec="#922B21", lw=1.2, fs=8.0)
     box(46, 2, 52, 10,
         "Cloned Arm B: Watchful-Waiting Strategy\n"
-        "Defer RRT >=24h/48h unless emergent indication (K+>6.0, pH<7.15, HCO3-<12)\n"
-        "Time-varying 6h IPCW | 83.0% (24h) to 87.6% (48h) avoided RRT by Day 28",
+        "Defer RRT ≥24 h / 48 h unless emergent indication (K⁺ > 6.0, pH < 7.15, HCO₃⁻ < 12)\n"
+        "Time-varying 6 h IPCW | 83.0% (24 h) to 87.6% (48 h) avoided RRT by Day 28",
         fc="#D6EAF8", ec="#1B4F72", lw=1.2, fs=8.0)
 
     fig.tight_layout()
@@ -286,9 +286,9 @@ def fig3_hte_and_kidney(res: dict, pure_sp_hte: dict):
         ("Hematologic malignancy", s24["Hematologic malignancy"], s48["Hematologic malignancy"]),
         ("Metastatic solid tumor", s24["Metastatic solid tumor"], s48["Metastatic solid tumor"]),
         ("Non-metastatic solid tumor", s24["Non-metastatic solid tumor"], s48["Non-metastatic solid tumor"]),
-        ("Vasopressor shock (T0)*", s24["Vasopressor-dependent shock"], s48["Vasopressor-dependent shock"]),
-        ("No vasopressor (T0)*", s24["No vasopressor at T0"], s48["No vasopressor at T0"]),
-        ("Invasive ventilation (T0)†", s24["Invasive mechanical ventilation"], s48["Invasive mechanical ventilation"]),
+        ("Vasopressor shock (T₀)*", s24["Vasopressor-dependent shock"], s48["Vasopressor-dependent shock"]),
+        ("No vasopressor (T₀)*", s24["No vasopressor at T0"], s48["No vasopressor at T0"]),
+        ("Invasive ventilation (T₀)†", s24["Invasive mechanical ventilation"], s48["Invasive mechanical ventilation"]),
         ("No invasive ventilation†", s24["No invasive ventilation"], s48["No invasive ventilation"]),
         ("Oliguric/Anuric Stage 3", s24["Oliguric/Anuric Stage 3"], s48["Oliguric/Anuric Stage 3"]),
         ("SCr-only Stage 3", s24["SCr-only Stage 3"], s48["SCr-only Stage 3"]),
@@ -346,9 +346,9 @@ def fig3_hte_and_kidney(res: dict, pure_sp_hte: dict):
                  fontweight="bold" if i < 2 else "normal", color="#922B21" if i < 2 else "#2C3E50")
 
     ax2.axvline(1.5, color="#7F8C8D", ls="--", lw=0.9)
-    ax2.text(0.5, 98, "Timing Strategy (N=3,683)", ha="center", fontsize=8.3, fontweight="bold", color="#2C3E50")
-    ax2.text(2.5, 98, "Initial Modality (n=343)", ha="center", fontsize=8.3, fontweight="bold", color="#2C3E50")
-    ax2.set_ylim(0, 105)
+    ax2.text(0.5, 99, "Timing Strategy (N=3,683)", ha="center", fontsize=8.3, fontweight="bold", color="#2C3E50")
+    ax2.text(2.5, 99, "Initial Modality (n=343)", ha="center", fontsize=8.3, fontweight="bold", color="#2C3E50")
+    ax2.set_ylim(0, 106)
     ax2.set_xticks(x)
     ax2.set_xticklabels(cats, fontsize=8.3)
     ax2.set_ylabel("Overlap-Weighted Incidence (%)")
@@ -360,8 +360,8 @@ def fig3_hte_and_kidney(res: dict, pure_sp_hte: dict):
         mpatches.Patch(color="#AAB7B8", alpha=0.88, label="Initial IHD"),
     ]
     ax2.legend(handles=legend_handles, ncol=2, frameon=True, facecolor="white", edgecolor="#D5D8DC",
-               framealpha=0.95, loc="lower center", bbox_to_anchor=(0.5, 0.02), fontsize=7.7,
-               columnspacing=1.0, handlelength=1.2)
+               framealpha=0.98, loc="upper center", bbox_to_anchor=(0.5, -0.115), fontsize=7.8,
+               columnspacing=1.2, handlelength=1.3)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
     ax2.grid(axis="y", ls=":", color="#D5D8DC")
@@ -442,12 +442,12 @@ def efig1_love_plot():
     m = smd24.merge(smd48[["covariate", "smd_unw_48", "smd_wtd_48"]], on="covariate").sort_values("smd_unweighted")
     nice = {
         "age": "Age", "weight_kg": "Body weight", "baseline_scr": "Baseline SCr",
-        "hours_icu_to_t0": "ICU admission to T0", "scr_t0": "SCr at T0", "k_t0": "Potassium at T0",
-        "hco3_t0": "Bicarbonate at T0", "lactate_t0": "Lactate at T0", "bun_t0": "BUN at T0",
-        "platelets_t0": "Platelets at T0", "bilirubin_t0": "Bilirubin at T0", "map_t0": "MAP at T0",
+        "hours_icu_to_t0": "ICU admission to T₀", "scr_t0": "SCr at T₀", "k_t0": "Potassium at T₀",
+        "hco3_t0": "Bicarbonate at T₀", "lactate_t0": "Lactate at T₀", "bun_t0": "BUN at T₀",
+        "platelets_t0": "Platelets at T₀", "bilirubin_t0": "Bilirubin at T₀", "map_t0": "MAP at T₀",
         "is_male": "Male sex", "has_heme_cancer": "Hematologic malignancy",
         "has_metastatic_cancer": "Metastatic solid tumor", "sepsis_icd": "Sepsis diagnosis",
-        "vasopressor_t0": "Vasopressor at T0", "imv_t0": "Invasive ventilation at T0",
+        "vasopressor_t0": "Vasopressor at T₀", "imv_t0": "Invasive ventilation at T₀",
         "trigger_uo": "Urine-output Stage 3 trigger",
         "db_eICU-CRD": "Cohort: eICU-CRD", "db_NWICU": "Cohort: NWICU", "db_SICdb": "Cohort: SICdb (Europe)",
     }

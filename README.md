@@ -34,7 +34,7 @@ This repository contains the complete, openly auditable DuckDB data extraction, 
 | `06_extract_eicu.py` | eICU-CRD v2.0 harmonized DuckDB extraction across 158 eligible US hospitals (incl. `carePlanGeneral` Code Status) |
 | `07_extract_nwicu.py` | NWICU v0.1.0 harmonized DuckDB extraction (SCr stage 3, CRRT + IHD, Ounces-to-kg conversion, `dod` registry) |
 | `08_extract_sicdb.py` | SICdb v1.0.8 European harmonized DuckDB extraction (g-to-kg, Urea-to-BUN, hourly CRRT & UO signals, `OffsetOfDeath`) |
-| `09_run_transatlantic_analysis.py` | Master transatlantic causal analysis (pooled IPD, 2-stage RE meta-analysis, HTE, CRRT vs. IHD, 14 sensitivities) |
+| `09_run_transatlantic_analysis.py` | Master transatlantic causal analysis (pooled IPD, 2-stage RE meta-analysis, HTE, CRRT vs. IHD, 16 sensitivity specifications) |
 | `10_build_icm_figures_and_tables.py` | Pure continuous-lab GMM subphenotyping, VanderWeele E-values, and 300-DPI manuscript figures |
 | `11_polish_figures.py` | Final publication typography polish for Figures 2, 4, and conference sub-analysis figure |
 | `13_build_graphical_abstract.py` | Publication-grade 300-DPI 3-panel Graphical Abstract generator (PNG, JPG, and RGB LZW TIFF) |
@@ -63,7 +63,7 @@ Export environment variables (or edit `config.py` directly):
 ```bash
 export MIMIC_IV_DIR="/path/to/mimic-iv-3.1"
 export MIMIC_IV_NOTE_PATH="/path/to/mimic-iv-note/2.2/note/discharge.csv.gz"
-export EICU_DIR="/path/to/eicu-crd-2.0"
+export EICU_DIR="/path/to/eicu-crd-2.0"  # directory containing patient.csv.gz, diagnosis.csv.gz, etc.
 export NWICU_DIR="/path/to/nwicu-0.1.0/data"
 export SICDB_DIR="/path/to/sicdb-1.0.8"
 ```

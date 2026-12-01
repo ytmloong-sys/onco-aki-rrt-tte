@@ -19,10 +19,10 @@ def redraw_all():
     p24 = res["pooled_ipd_24h"]
     p48 = res["pooled_ipd_48h"]
     days = np.arange(0, 29)
-    ax1.plot(days, 100 * (1 - np.array(p24["surv_early"][:29])), color="#C0392B", lw=2.4, label="Early RRT (<=24h)")
-    ax1.plot(days, 100 * (1 - np.array(p24["surv_cons"][:29])), color="#1F618D", lw=2.4, label="Watchful-Waiting (24h)")
-    ax1.plot(days, 100 * (1 - np.array(p48["surv_early"][:29])), color="#E67E22", lw=1.7, ls="--", label="Early RRT (<=48h)")
-    ax1.plot(days, 100 * (1 - np.array(p48["surv_cons"][:29])), color="#2E86C1", lw=1.7, ls="--", label="Watchful-Waiting (48h)")
+    ax1.plot(days, 100 * (1 - np.array(p24["surv_early"][:29])), color="#C0392B", lw=2.4, label="Early RRT (≤24 h)")
+    ax1.plot(days, 100 * (1 - np.array(p24["surv_cons"][:29])), color="#1F618D", lw=2.4, label="Watchful-Waiting (24 h)")
+    ax1.plot(days, 100 * (1 - np.array(p48["surv_early"][:29])), color="#E67E22", lw=1.7, ls="--", label="Early RRT (≤48 h)")
+    ax1.plot(days, 100 * (1 - np.array(p48["surv_cons"][:29])), color="#2E86C1", lw=1.7, ls="--", label="Watchful-Waiting (48 h)")
 
     ann = (
         "Pooled IPD (N = 3,683; 161 hospitals)\n"
@@ -73,10 +73,10 @@ def redraw_all():
     ax2.set_ylim(len(items) - 0.5, -0.6)
     ax2.set_xlim(-28, 52)
     ax2.set_xlabel("28-Day Mortality Risk Difference, %", labelpad=6)
-    fig.text(0.46, 0.92, f"B. Cohort-Specific & Pooled 28-Day Mortality (I² = {m24['I2_pct']:.1f}%, P-het = {m24['p_heterogeneity']:.2f})",
-             fontsize=11, fontweight="bold", ha="left")
-    ax2.text(0.0, -0.20, "<- Favors Early RRT", transform=ax2.transAxes, fontsize=8.3, color="#1E8449", ha="left")
-    ax2.text(1.0, -0.20, "Favors Watchful-Waiting ->", transform=ax2.transAxes, fontsize=8.3, color="#C0392B", ha="right")
+    fig.text(0.46, 0.92, f"B. Cohort-Specific & Pooled 28-Day Mortality (I² = {m24['I2_pct']:.1f}%, P-het = {m24['p_heterogeneity']:.3f})",
+             fontsize=10.8, fontweight="bold", ha="left")
+    ax2.text(0.0, -0.20, "← Favors Early RRT", transform=ax2.transAxes, fontsize=8.3, color="#1E8449", ha="left")
+    ax2.text(1.0, -0.20, "Favors Watchful-Waiting →", transform=ax2.transAxes, fontsize=8.3, color="#C0392B", ha="right")
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
     ax2.grid(axis="x", ls=":", color="#D5D8DC")
@@ -91,8 +91,8 @@ def redraw_all():
     f4_items = [
         ("Primary: Pooled IPD CCW-OW (24h)", p24["n_eligible"], p24["rd28"], p24["rd28_ci_lo"], p24["rd28_ci_hi"], "#C0392B", True),
         ("Co-Primary: Pooled IPD CCW-OW (48h)", p48["n_eligible"], p48["rd28"], p48["rd28_ci_lo"], p48["rd28_ci_hi"], "#1F618D", True),
-        ("Full-Code Only at T0 (MIMIC+eICU, 24h)", sb["FullCode_MIMIC_plus_eICU_24h"]["n_eligible"], sb["FullCode_MIMIC_plus_eICU_24h"]["rd28"], sb["FullCode_MIMIC_plus_eICU_24h"]["rd28_ci_lo"], sb["FullCode_MIMIC_plus_eICU_24h"]["rd28_ci_hi"], "#1E8449", False),
-        ("Full-Code Only at T0 (MIMIC+eICU, 48h)", sb["FullCode_MIMIC_plus_eICU_48h"]["n_eligible"], sb["FullCode_MIMIC_plus_eICU_48h"]["rd28"], sb["FullCode_MIMIC_plus_eICU_48h"]["rd28_ci_lo"], sb["FullCode_MIMIC_plus_eICU_48h"]["rd28_ci_hi"], "#1E8449", False),
+        ("Full-Code Only at T₀ (MIMIC+eICU, 24h)", sb["FullCode_MIMIC_plus_eICU_24h"]["n_eligible"], sb["FullCode_MIMIC_plus_eICU_24h"]["rd28"], sb["FullCode_MIMIC_plus_eICU_24h"]["rd28_ci_lo"], sb["FullCode_MIMIC_plus_eICU_24h"]["rd28_ci_hi"], "#1E8449", False),
+        ("Full-Code Only at T₀ (MIMIC+eICU, 48h)", sb["FullCode_MIMIC_plus_eICU_48h"]["n_eligible"], sb["FullCode_MIMIC_plus_eICU_48h"]["rd28"], sb["FullCode_MIMIC_plus_eICU_48h"]["rd28_ci_lo"], sb["FullCode_MIMIC_plus_eICU_48h"]["rd28_ci_hi"], "#1E8449", False),
         ("Strict Active Cancer/Chemo-ICI (Notes, 24h)", sb["MIMIC_StrictActiveCancer_Note_Rx_24h"]["n_eligible"], sb["MIMIC_StrictActiveCancer_Note_Rx_24h"]["rd28"], sb["MIMIC_StrictActiveCancer_Note_Rx_24h"]["rd28_ci_lo"], sb["MIMIC_StrictActiveCancer_Note_Rx_24h"]["rd28_ci_hi"], "#1E8449", False),
         ("Excl. Comfort Measures / WLST (Notes, 24h)", sb["MIMIC_Excl_CMO_WLST_24h"]["n_eligible"], sb["MIMIC_Excl_CMO_WLST_24h"]["rd28"], sb["MIMIC_Excl_CMO_WLST_24h"]["rd28_ci_lo"], sb["MIMIC_Excl_CMO_WLST_24h"]["rd28_ci_hi"], "#1E8449", False),
         ("Excl. Obstructive Uropathy (Notes, 24h)", sb["MIMIC_Excl_ObstructiveAKI_24h"]["n_eligible"], sb["MIMIC_Excl_ObstructiveAKI_24h"]["rd28"], sb["MIMIC_Excl_ObstructiveAKI_24h"]["rd28_ci_lo"], sb["MIMIC_Excl_ObstructiveAKI_24h"]["rd28_ci_hi"], "#2C3E50", False),
@@ -170,10 +170,10 @@ def redraw_all():
     mod = res["crrt_vs_ihd_modality"]
     sp24 = res["pure_lab_subphenotypes"]["hte"]["24h"]
     rows = [
-        ("Pooled Timing <=24h (N=3,683)", p24["rd28"], p24["rd28_ci_lo"], p24["rd28_ci_hi"], "#1F618D", True),
-        ("Pooled Timing <=48h (N=3,683)", p48["rd28"], p48["rd28_ci_lo"], p48["rd28_ci_hi"], "#2874A6", True),
+        ("Pooled Timing ≤24h (N=3,683)", p24["rd28"], p24["rd28_ci_lo"], p24["rd28_ci_hi"], "#1F618D", True),
+        ("Pooled Timing ≤48h (N=3,683)", p48["rd28"], p48["rd28_ci_lo"], p48["rd28_ci_hi"], "#2874A6", True),
         ("Vasopressor shock, 48h (n=1,078)*", s48["Vasopressor-dependent shock"]["rd28"], s48["Vasopressor-dependent shock"]["rd28_ci_lo"], s48["Vasopressor-dependent shock"]["rd28_ci_hi"], "#C0392B", True),
-        ("Lab SP1: Renal-Metab, 24h (n=2,583)", sp24["SP1_Renal_Metabolic"]["rd28"], sp24["SP1_Renal_Metabolic"]["rd28_ci_lo"], sp24["SP1_Renal_Metabolic"]["rd28_ci_hi"], "#C0392B", True),
+        ("Lab SP1: Renal-Predom, 24h (n=2,583)", sp24["SP1_Renal_Metabolic"]["rd28"], sp24["SP1_Renal_Metabolic"]["rd28_ci_lo"], sp24["SP1_Renal_Metabolic"]["rd28_ci_hi"], "#C0392B", True),
         ("Lab SP2: Hepato-Inflam, 24h (n=1,100)", sp24["SP2_Hepato_Inflammatory_MultiOrgan"]["rd28"], sp24["SP2_Hepato_Inflammatory_MultiOrgan"]["rd28_ci_lo"], sp24["SP2_Hepato_Inflammatory_MultiOrgan"]["rd28_ci_hi"], "#1E8449", False),
         ("CRRT vs IHD: 28d Mort (n=343)", mod["rd28"], mod["rd28_ci_lo"], mod["rd28_ci_hi"], "#7D3C98", False),
         ("CRRT vs IHD: MAKE30 (n=343)", mod["make30_rd"], mod["make30_rd_ci_lo"], mod["make30_rd_ci_hi"], "#7D3C98", True),

@@ -3,10 +3,21 @@ message: "If you use this target trial emulation pipeline, please cite the accom
 title: "Early Versus Watchful-Waiting Renal Replacement Therapy in Critically Ill Patients With Malignancy and Severe Acute Kidney Injury: Transatlantic Target Trial Emulation Code"
 type: software
 authors:
-  - alias: "ytmloong-sys"
+  - family-names: "Xie"
+    given-names: "Chulong"
+    affiliation: "Department of Intensive Care Unit, Sun Yat-sen University Cancer Center, Guangzhou, China"
+  - family-names: "Lin"
+    given-names: "Guokun"
+    affiliation: "Nanfang Hospital, Southern Medical University, Guangzhou, China"
+  - family-names: "Chen"
+    given-names: "Yanxu"
+    affiliation: "Nuffield Department of Medicine, University of Oxford, Oxford, United Kingdom"
+  - family-names: "Ye"
+    given-names: "Baokui"
+    affiliation: "Department of Intensive Care Unit, Sun Yat-sen University Cancer Center, Guangzhou, China"
 repository-code: "https://github.com/ytmloong-sys/onco-aki-rrt-tte"
 license: MIT
-version: "1.0.3"
+version: "1.0.4"
 date-released: "2026-12-01"
 keywords:
   - acute kidney injury
