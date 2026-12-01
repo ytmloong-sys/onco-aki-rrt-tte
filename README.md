@@ -38,7 +38,8 @@ This repository contains the complete, openly auditable DuckDB data extraction, 
 | `10_build_icm_figures_and_tables.py` | Pure continuous-lab GMM subphenotyping, VanderWeele E-values, and 300-DPI manuscript figures |
 | `11_polish_figures.py` | Final publication typography polish for Figures 2, 4, and conference sub-analysis figure |
 | `13_build_graphical_abstract.py` | Publication-grade 300-DPI 3-panel Graphical Abstract generator (PNG, JPG, and RGB LZW TIFF) |
-| `12_export_tiff_figures.py` | Converts all 6 verified 300-DPI figures (`Figure_1`–`4`, `Supplementary_Figure_1`, `Graphical_Abstract`) into RGB LZW `.tif` files |
+| `12_export_tiff_figures.py` | Legacy 300-DPI TIFF converter |
+| `14_build_icm_compliant_figures.py` | *Intensive Care Medicine*-compliant vector EPS + 600-DPI RGB LZW TIFF artwork generator (`Fig1`–`Fig3`, `ESM_Fig1`–`ESM_Fig2`, `Graphical_Abstract`) |
 | `run_all.py` | End-to-end pipeline runner |
 
 ---

@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: "Xie"
     given-names: "Chulong"
+    orcid: "https://orcid.org/0000-0002-4159-2968"
     affiliation: "Department of Intensive Care Unit, Sun Yat-sen University Cancer Center, Guangzhou, China"
   - family-names: "Lin"
     given-names: "Guokun"
@@ -17,7 +18,7 @@ authors:
     affiliation: "Department of Intensive Care Unit, Sun Yat-sen University Cancer Center, Guangzhou, China"
 repository-code: "https://github.com/ytmloong-sys/onco-aki-rrt-tte"
 license: MIT
-version: "1.0.4"
+version: "1.0.5"
 date-released: "2026-12-01"
 keywords:
   - acute kidney injury
