@@ -292,7 +292,7 @@ def fig3_hte_and_kidney(res: dict, pure_sp_hte: dict):
         ("No invasive ventilation†", s24["No invasive ventilation"], s48["No invasive ventilation"]),
         ("Oliguric/Anuric Stage 3", s24["Oliguric/Anuric Stage 3"], s48["Oliguric/Anuric Stage 3"]),
         ("SCr-only Stage 3", s24["SCr-only Stage 3"], s48["SCr-only Stage 3"]),
-        ("Lab SP1: Renal-Metabolic", sp24["SP1_Renal_Metabolic"], sp48["SP1_Renal_Metabolic"]),
+        ("Lab SP1: Renal-Predominant", sp24["SP1_Renal_Metabolic"], sp48["SP1_Renal_Metabolic"]),
         ("Lab SP2: Hepato-Inflammatory", sp24["SP2_Hepato_Inflammatory_MultiOrgan"], sp48["SP2_Hepato_Inflammatory_MultiOrgan"]),
     ]
 
@@ -389,7 +389,7 @@ def fig4_sensitivity_goc(res: dict):
         ("Strict Active Cancer/Chemo-ICI (Notes, 24h)", sb["MIMIC_StrictActiveCancer_Note_Rx_24h"]["n_eligible"], sb["MIMIC_StrictActiveCancer_Note_Rx_24h"]["rd28"], sb["MIMIC_StrictActiveCancer_Note_Rx_24h"]["rd28_ci_lo"], sb["MIMIC_StrictActiveCancer_Note_Rx_24h"]["rd28_ci_hi"], "#1E8449", False),
         ("Excl. Comfort Measures / WLST (Notes, 24h)", sb["MIMIC_Excl_CMO_WLST_24h"]["n_eligible"], sb["MIMIC_Excl_CMO_WLST_24h"]["rd28"], sb["MIMIC_Excl_CMO_WLST_24h"]["rd28_ci_lo"], sb["MIMIC_Excl_CMO_WLST_24h"]["rd28_ci_hi"], "#1E8449", False),
         ("Excl. Obstructive Uropathy (Notes, 24h)", sb["MIMIC_Excl_ObstructiveAKI_24h"]["n_eligible"], sb["MIMIC_Excl_ObstructiveAKI_24h"]["rd28"], sb["MIMIC_Excl_ObstructiveAKI_24h"]["rd28_ci_lo"], sb["MIMIC_Excl_ObstructiveAKI_24h"]["rd28_ci_hi"], "#2C3E50", False),
-        ("Measured Baseline SCr Only (24h)", sb["Pooled_MeasuredBaselineSCr_24h"]["n_eligible"], sb["Pooled_MeasuredBaselineSCr_24h"]["rd28"], sb["Pooled_MeasuredBaselineSCr_24h"]["rd28_ci_lo"], sb["Pooled_MeasuredBaselineSCr_24h"]["rd28_ci_hi"], "#2C3E50", False),
+        ("Excl. Back-Calculated Baseline SCr (24h)", sb["Pooled_MeasuredBaselineSCr_24h"]["n_eligible"], sb["Pooled_MeasuredBaselineSCr_24h"]["rd28"], sb["Pooled_MeasuredBaselineSCr_24h"]["rd28_ci_lo"], sb["Pooled_MeasuredBaselineSCr_24h"]["rd28_ci_hi"], "#2C3E50", False),
         ("CRRT-Only Initiation (Excl. IHD, 24h)", sb["Pooled_CRRT_Only_Excl_IHD_24h"]["n_eligible"], sb["Pooled_CRRT_Only_Excl_IHD_24h"]["rd28"], sb["Pooled_CRRT_Only_Excl_IHD_24h"]["rd28_ci_lo"], sb["Pooled_CRRT_Only_Excl_IHD_24h"]["rd28_ci_hi"], "#2C3E50", False),
         ("Strict Watchful-Waiting (No Rescue, 24h)", sb["Pooled_StrictNoRescue_24h"]["n_eligible"], sb["Pooled_StrictNoRescue_24h"]["rd28"], sb["Pooled_StrictNoRescue_24h"]["rd28_ci_lo"], sb["Pooled_StrictNoRescue_24h"]["rd28_ci_hi"], "#2C3E50", False),
         ("Alternative Estimand: CCW-ATT (24h)", alt["24h_ATT"]["n_eligible"], alt["24h_ATT"]["rd28"], alt["24h_ATT"]["rd28_ci_lo"], alt["24h_ATT"]["rd28_ci_hi"], "#7D3C98", False),

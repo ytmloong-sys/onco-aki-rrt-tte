@@ -53,7 +53,7 @@ Apply for credentialed access and download the original `.csv.gz` archives from 
 - [SICdb v1.0.8](https://physionet.org/content/sicdb/1.0.8/)
 
 ### 2. Install Python Dependencies
-Tested on Python 3.10–3.14:
+Developed and tested with Python 3.14 (DuckDB 2.0.1, pandas 2.3.3, scikit-learn 1.9.1):
 ```bash
 pip install -r requirements.txt
 ```

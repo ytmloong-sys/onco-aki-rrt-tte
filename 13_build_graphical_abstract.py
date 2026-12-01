@@ -250,12 +250,12 @@ def main():
     rounded_box(bg, 1.2, 2.0, 97.6, 9.8, fc=TEAL, ec=TEAL, lw=0, rad=1.1, zorder=2)
     bg.text(
         50.0, 8.4,
-        "CLINICAL CONCLUSION: Watchful waiting should be the default initial strategy in non-urgent cancer Stage 3 AKI.",
+        "CLINICAL CONCLUSION: Findings support watchful waiting as the default initial strategy in non-urgent cancer Stage 3 AKI.",
         ha="center", va="center", fontsize=11.0, fontweight="bold", color="white", zorder=3,
     )
     bg.text(
         50.0, 4.4,
-        "Deferring RRT until emergent indications spares >80% from dialysis without harming survival, while avoiding excess MAKE30 (+12%) and harm in shock or SP1. When RRT is required, CRRT and IHD offer comparable survival.",
+        "Deferring RRT until emergent indications spared >80% from dialysis without a survival penalty and avoided excess MAKE30 (+12%); exploratory harm signals in shock and SP1 need confirmation. CRRT and IHD offered comparable survival.",
         ha="center", va="center", fontsize=8.8, color="#D4EEF2", zorder=3,
     )
 
