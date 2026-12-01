@@ -255,7 +255,7 @@ def main():
     )
     bg.text(
         50.0, 4.4,
-        "Deferring RRT until emergent indications spared >80% from dialysis without a survival penalty and avoided excess MAKE30 (+12%); exploratory harm signals in shock and SP1 need confirmation. CRRT and IHD offered comparable survival.",
+        "Deferring RRT spared >80% from dialysis without a survival penalty and avoided excess MAKE30 (+12%); harm signals in shock and SP1 are exploratory. CRRT and IHD gave similar survival.",
         ha="center", va="center", fontsize=8.8, color="#D4EEF2", zorder=3,
     )
 
