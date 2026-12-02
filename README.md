@@ -1,6 +1,6 @@
 # onco-aki-rrt-tte
 
-Reproducible Python/DuckDB analysis scripts accompanying our manuscript submitted to *Intensive Care Medicine*.
+Reproducible Python/DuckDB analysis scripts accompanying our manuscript submitted to the target journal.
 
 > **Data Governance Notice:** In compliance with PhysioNet Data Use Agreements (DUAs), no raw database files (`.csv.gz`), derived patient-level tables (`.parquet`), or protected health information (PHI) are included in this repository. All analyses are executed locally using credentialed datasets obtained directly from [PhysioNet](https://physionet.org).
 
